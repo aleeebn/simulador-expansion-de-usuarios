@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Expansión de Usuarios (EDP)</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']] // Configuración para ecuaciones en línea
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Simulador de Expansión de Usuarios en una Red Social</h1>
+        <div class="problem-data">
+            <p><strong>Autor:</strong> Alexandra Bernal Nájera</p>
+            <p><strong>Docente:</strong> Javier García Lara</p>
+            <p><strong>Materia:</strong> Cálculo de Varias Variables</p>
+        </div>
+        
+        <canvas id="simulationCanvas" width="600" height="400"></canvas>
+        
+        <div class="controls">
+            <h3>Parámetros del Modelo</h3>
+            <label for="DxInput">Difusión $D_x$:</label>
+            <input type="number" id="DxInput" value="0.1" step="0.01" min="0">
+            
+            <label for="DyInput">Difusión $D_y$:</label>
+            <input type="number" id="DyInput" value="0.1" step="0.01" min="0">
+            
+            <label for="rInput">Tasa de Crecimiento $r$:</label>
+            <input type="number" id="rInput" value="0.5" step="0.1" min="0">
+            
+            <label for="KInput">Capacidad de Carga $K$:</label>
+            <input type="number" id="KInput" value="1.0" step="0.1" min="0.1">
+
+            <button onclick="runSimulation()">Aplicar Cambios</button>
+        </div>
+
+        <hr>
+
+        <div class="explanation">
+            <h2>📝 Explicación del Modelo</h2>
+            <p>Este simulador representa la expansión de la densidad de usuarios $u(x, y, t)$ en un espacio bidimensional de atributos $(x, y)$ (por ejemplo, edad y afinidad) mediante una **Ecuación Diferencial Parcial (EDP)**, conocida como la ecuación de reacción-difusión (similar a Fisher-KPP).</p>
+            
+            <h3>La Ecuación</h3>
+            <p>La tasa de cambio $\frac{\partial u}{\partial t}$ se define como:</p>
+            $$ \frac{\partial u}{\partial t} = \underbrace{r(x, y) u \left(1 - \frac{u}{K(x, y)}\right)}_{\text{Reacción (Crecimiento Logístico)}} + \underbrace{D_x \frac{\partial^2 u}{\partial x^2} + D_y \frac{\partial^2 u}{\partial y^2}}_{\text{Difusión}} $$
+            
+            <ul>
+                <li>El término de **Reacción** modela el crecimiento interno de usuarios: es logístico, indicando que el crecimiento se ralentiza a medida que la densidad $u$ se acerca a la capacidad de carga $K(x, y)$ (**Saturación**).</li>
+                <li>El término de **Difusión** modela la expansión o migración de usuarios entre nichos de atributos. $\mathbf{D_x}$ y $\mathbf{D_y}$ son los coeficientes de difusión.</li>
+            </ul>
+
+            <h3>Visualización del Campo Direccional</h3>
+            <p>El simulador muestra el **Campo Direccional** (una aproximación al gradiente de crecimiento) $\mathbf{\nabla f}$ en el plano de atributos $(x, y)$ en el tiempo $t=0$ (nicho inicial).</p>
+            <p>El campo está representado por flechas $\mathbf{V}$, donde la dirección es el gradiente $\mathbf{\nabla u}$ y la longitud está modulada por la tasa de crecimiento logística $\mathbf{f_{\text{logistic}}}$.</p>
+            <ul>
+                <li>Las **flechas** indican la dirección y magnitud del **máximo crecimiento local** de usuarios.</li>
+                <li>Un valor alto de **$r$** (Tasa de Crecimiento) hará que las flechas sean más largas, indicando una mayor velocidad de cambio.</li>
+                <li>El campo direccional apunta predominantemente hacia las zonas de crecimiento, pero la influencia del término $(1 - u/K)$ hará que el crecimiento se detenga o se dirija hacia áreas no saturadas.</li>
+            </ul>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
